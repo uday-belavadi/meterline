@@ -1,25 +1,53 @@
-# Build Log
+# Build log
+
 ## Day 1 — 2026-12-18
 - Hours worked: 0
-- Shipped today: Nothing — assignment received this day, not started.
+- Shipped today: Nothing. Assignment received; not started.
 - Learned: —
 - Stuck on: —
-- Tomorrow: Read brief properly.
+- Tomorrow: Read the brief properly.
+
 ## Day 2 — 2026-12-19
 - Hours worked: 0
-- Shipped today: Nothing — attended Sapphire IQ orientation; Credex not started.
-- Learned: —
+- Shipped today: Nothing on the build. (Sapphire IQ orientation + other applications.)
+- Learned: The commit-day rule means starting 20 Dec leaves exactly 5 commit days.
 - Stuck on: —
-- Tomorrow: Start build; commit-day rule means Day 3 must ship.
+- Tomorrow: Scaffold + cost engine, commit.
+
 ## Day 3 — 2026-12-20
-- Hours worked: 2
-- Shipped today: Repo scaffold (Vite+React+TS), models catalogue (6 providers,
-  flagship/mid/small), deterministic cost engine (downgrade, caching, batch,
-  routing, committed 20%, no double-counting), workload form + results UI,
-  7 cost-engine tests, required docs stubs, CI workflow. Replied to Credex
-  confirming submission by 24 Dec 11:59pm IST.
-- Learned: Lever ordering matters — applying each lever to remaining cost is
-  the clean way to avoid double-counting savings.
-- Stuck on: Prices are approximate; must verify each against official pages.
-- Tomorrow: Deploy placeholder URL, results chart, top-3 comparison polish,
-  book 3 customer conversations.
+- Hours worked: TODO — fill in real hours
+- Shipped today: Vite React TS scaffold; 18 models across 6 providers;
+  deterministic cost engine (downgrade/caching/batch/routing/committed, no
+  double-counting) with tests; multi-line workload form persisted in
+  localStorage; results with top-3 comparison; plain-English intake (serverless
+  LLM endpoint with schema validation, rate limit, daily cap + heuristic
+  fallback); lever chart; shareable URL-encoded reports + saved reports;
+  email capture (Supabase-ready, honest local fallback); OG/Twitter meta +
+  dynamic OG endpoint; docs. Pushed Day 1 to GitHub the same night.
+- Learned: Ranking recommendations by list price alone lets no-cache-pricing
+  models win unfairly — rank by effective cost including caching/batch.
+- Stuck on: GitHub push from laptop; solved via web upload.
+- Tomorrow: Deploy to Vercel, add API key, verify prices, customer conversations.
+
+## Day 4 — 2026-12-21
+- Hours worked: TODO
+- Shipped today: TODO
+- Learned: TODO
+- Stuck on: TODO
+- Tomorrow: TODO
+
+## Day 5 — 2026-12-22
+- Hours worked: TODO
+- Shipped today: TODO
+- Learned: TODO
+- Stuck on: TODO
+- Tomorrow: TODO
+
+## Day 6 — 2026-12-23
+- Hours worked: TODO
+- Shipped today: TODO
+- Learned: TODO
+- Stuck on: TODO
+- Tomorrow: Final polish + submit before 24 Dec 11:59pm IST.
+
+<!-- Deadline: 2026-12-24 11:59pm IST. Add a final entry on submission day. -->
