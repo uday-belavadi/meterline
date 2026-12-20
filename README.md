@@ -10,7 +10,7 @@ committed capacity, monthly/annual savings, and a shareable report link.
 overpaying but cannot tell by how much. Built for the Credex Web Development
 Intern assignment (fictional company "Meterline").
 
-**Live URL:** TODO — deploy to Vercel and paste the URL here before submitting.
+**Live URL:** https://meterline-omega.vercel.app
 **Repo:** https://github.com/uday-rgb1/meterline
 **Screenshots:** TODO — add 3+ screenshots (intake, form, results) + demo video
 link before submitting. (Not faked here; they must show the real deployed app.)
