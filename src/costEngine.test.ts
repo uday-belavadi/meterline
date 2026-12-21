@@ -4,8 +4,8 @@ const base:WorkloadLine={id:"1",modelId:"claude-opus",requestsPerMonth:100000,
  avgInputTokens:2000,avgOutputTokens:500,taskType:"chat",quality:"good-enough",
  repeatedPrefixShare:0.5,batchableShare:0.3};
 describe("cost engine",()=>{
- it("current cost from list prices",()=>{ // 200M in *15 + 50M out*75 /1e6
-   expect(optimiseLine(base).currentMonthly).toBeCloseTo(3000+3750,5);});
+ it("current cost from list prices",()=>{ // Claude Opus 5.5: 200M in *$4 + 50M out *$20, per 1M
+   expect(optimiseLine(base).currentMonthly).toBeCloseTo(800+1000,5);});
  it("optimised is cheaper than current",()=>{
    const r=optimiseLine(base); expect(r.optimisedMonthly).toBeLessThan(r.currentMonthly);});
  it("no double counting: levers sum to total saving",()=>{

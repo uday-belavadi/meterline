@@ -10,11 +10,11 @@ const QUALITIES: Quality[] = ["frontier","good-enough","cheapest"];
 
 const MODEL_ALIASES: [RegExp,string][] = [
   [/opus/i,"claude-opus"],[/sonnet/i,"claude-sonnet"],[/haiku/i,"claude-haiku"],
-  [/gpt[-\s]?5\s*mini/i,"gpt-5-mini"],[/gpt[-\s]?5\s*nano/i,"gpt-5-nano"],[/gpt[-\s]?5|chatgpt|openai/i,"gpt-5"],
-  [/gemini.*(flash[-\s]?lite)/i,"gemini-flash-lite"],[/gemini.*flash/i,"gemini-flash"],[/gemini/i,"gemini-pro"],
-  [/mistral\s*large/i,"mistral-large"],[/mistral\s*medium/i,"mistral-medium"],[/mistral/i,"mistral-small"],
-  [/deepseek.*reason/i,"deepseek-reasoner"],[/deepseek/i,"deepseek-chat"],
-  [/llama.*405/i,"llama-405b-groq"],[/llama.*70/i,"llama-70b-groq"],[/llama|groq/i,"llama-8b-groq"],
+  [/terra|gpt[-\s]?5\s*mini/i,"gpt-5-mini"],[/luna|gpt[-\s]?5\s*nano/i,"gpt-5-nano"],[/sol|gpt[-\s]?[56]|chatgpt|openai/i,"gpt-5"],
+  [/flash[-\s]?lite/i,"gemini-flash-lite"],[/helium|gemini.*flash/i,"gemini-flash"],[/carbon|gemini/i,"gemini-pro"],
+  [/mistral\s*large/i,"mistral-large"],[/mistral\s*(5\s*)?flash|mistral\s*medium/i,"mistral-medium"],[/mistral/i,"mistral-small"],
+  [/deepseek.*(reason|v4|pro)/i,"deepseek-reasoner"],[/deepseek/i,"deepseek-chat"],
+  [/gpt[-\s]?oss\s*120|llama.*405/i,"llama-405b-groq"],[/qwen|llama.*70/i,"llama-70b-groq"],[/gpt[-\s]?oss|llama|groq/i,"llama-8b-groq"],
   [/claude|anthropic/i,"claude-sonnet"],
 ];
 
@@ -51,7 +51,7 @@ function pctNear(text:string, keywords:RegExp):number|undefined{
 export function parseHeuristic(input: string): ParseResult {
   const warnings:string[]=[];
   const text=input.slice(0,MAX_INTAKE_CHARS).trim();
-  if(!text) return {lines:[],warnings:["Describe your workload first, e.g. '50k chat requests a month on GPT-5, 1500 input and 400 output tokens'."],source:"heuristic"};
+  if(!text) return {lines:[],warnings:["Describe your workload first, e.g. '50k chat requests a month on GPT-6.2 Sol, 1500 input and 400 output tokens'."],source:"heuristic"};
   // Split into workload chunks on newlines/semicolons, else one line.
   const chunks=text.split(/\n|;/).map(s=>s.trim()).filter(Boolean);
   const lines:ParsedLine[]=chunks.map((chunk,i)=>{
