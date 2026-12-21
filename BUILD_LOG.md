@@ -30,11 +30,20 @@
 - Tomorrow: Deploy to Vercel, add API key, verify prices, customer conversations.
 
 ## Day 4 — 2026-12-21
-- Hours worked: TODO
-- Shipped today: TODO
-- Learned: TODO
-- Stuck on: TODO
-- Tomorrow: TODO
+- Hours worked: TODO — fill in real hours
+- Shipped today: Verified every model price against the official provider
+  pricing pages and corrected the table. Day-1 prices were materially stale:
+  GPT-5 family and Groq's Llama models retired, Claude Opus $15/$75 -> Opus
+  5.5 $4/$20, DeepSeek Chat/Reasoner replaced by Flash/V4 Pro. All 18 tiers
+  re-pointed at current models with checked input/output/cached/batch rates
+  (PRICING_SOURCES.md, checked 2026-12-21); parser aliases updated for the
+  new model names (old names still map to the same tiers); intake endpoint
+  moved off the retired gpt-5-nano; README live URL + renamed GitHub repo
+  link fixed. Tests 14/14, build passes.
+- Learned: Model line-ups churn faster than a static table — pin exact model
+  versions and a checked date, or the savings numbers quietly rot.
+- Stuck on: 3 real customer conversations still to do (only I can do these).
+- Tomorrow: Screenshots + demo video, customer conversations, Lighthouse.
 
 ## Day 5 — 2026-12-22
 - Hours worked: TODO

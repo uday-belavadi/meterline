@@ -6,9 +6,9 @@ small for chat/classification/summarisation; cheapest → small.
 
 | Tier | Models | Rationale |
 |---|---|---|
-| Flagship | GPT-5, Claude Opus, Gemini Pro, Mistral Large, DeepSeek Reasoner, Llama 405B | Providers' top reasoning/quality models; needed when quality must not drop. |
-| Mid | GPT-5 mini, Claude Sonnet, Gemini Flash, Mistral Medium, DeepSeek Chat, Llama 70B | Default production tier for most apps; strong instruction following. |
-| Small | GPT-5 nano, Claude Haiku, Gemini Flash-Lite, Mistral Small, Llama 8B | Classification, extraction, summarisation, simple chat at a fraction of cost. |
+| Flagship | GPT-6.2 Sol, Claude Opus 5.5, Gemini Carbon, Mistral Large 4, DeepSeek V4 Pro, GPT-OSS 120B (Groq) | Providers' top reasoning/quality models; needed when quality must not drop. |
+| Mid | GPT-6.1 Terra, Claude Sonnet 5.5, Gemini Helium, Mistral 5 Flash, DeepSeek Flash, Qwen 3.8 27B (Groq, preview) | Default production tier for most apps; strong instruction following. |
+| Small | GPT-6 Luna, Claude Haiku 5.5, Gemini 3.5 Flash-Lite, Mistral 5 Nano, DeepSeek Flash (proxy), GPT-OSS 20B (Groq) | Classification, extraction, summarisation, simple chat at a fraction of cost. |
 
 Sources to cite when verifying (TODO: pin exact leaderboard snapshots):
 provider model docs above; LMArena leaderboard https://lmarena.ai ;

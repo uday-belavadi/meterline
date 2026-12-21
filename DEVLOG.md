@@ -4,6 +4,14 @@
   the 5-distinct-commit-days rule.
 - 2026-12-20: Scaffold, cost engine + tests, intake parser (LLM endpoint +
   heuristic fallback), results/chart/share/lead capture, docs. Day 1 pushed
-  to github.com/uday-rgb1/meterline.
-- Next: deploy, verify pricing, 3 customer conversations, screenshots/video,
-  Lighthouse pass, submit. (Entries added daily — not backfilled.)
+  to github.com/uday-belavadi/meterline.
+- 2026-12-21: Deployed live at meterline-omega.vercel.app. Verified all 18
+  model prices on official provider pages; most Day-1 models were retired or
+  repriced, so tiers now price current models (GPT-6.2 Sol/Terra/Luna, Claude
+  Opus/Sonnet/Haiku 5.5, Gemini Carbon/Helium/3.5 Flash-Lite, Mistral Large
+  4/5 Flash/5 Nano, DeepSeek V4 Pro/Flash, Groq GPT-OSS 120B/Qwen 3.8 27B/
+  GPT-OSS 20B). PRICING_SOURCES.md rewritten with checked date and caveats
+  (Haiku long-prompt tier, DeepSeek peak = 2x off-peak, OpenAI background
+  discount 40% not 50%). Tests 14/14, build passes.
+- Next: 3 customer conversations, screenshots/video, Lighthouse pass,
+  submit. (Entries added daily — not backfilled.)
