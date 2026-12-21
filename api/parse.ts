@@ -69,7 +69,7 @@ async function callGemini(key: string, text: string): Promise<any> {
 async function callOpenAI(key: string, text: string): Promise<any> {
   const r = await fetch("https://api.openai.com/v1/chat/completions",
     { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({ model: "gpt-5-nano", temperature: 0, max_tokens: 800,
+      body: JSON.stringify({ model: "gpt-6-luna", temperature: 0, max_tokens: 800,
         response_format: { type: "json_object" },
         messages: [{ role: "system", content: PROMPT }, { role: "user", content: text }] }) });
   if (!r.ok) throw new Error(`openai ${r.status}`);
