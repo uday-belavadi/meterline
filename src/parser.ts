@@ -61,9 +61,12 @@ export function parseHeuristic(input: string): ParseResult {
     let requests=findNum(chunk,[/([\d,.]+\s*(?:k|m|million|thousand|lakh)?)\s+(?:\w+\s+){0,3}?(?:requests?|calls?|queries|messages|chats?)\b/i,
       /(?:requests?|calls?|queries)\D{0,20}?([\d,.]+\s*(?:k|m|million|thousand|lakh)?)/i]);
     if(requests===undefined){requests=50000;inferred.push("requestsPerMonth");}
-    let inTok=findNum(chunk,[/([\d,.]+\s*(?:k)?)\s*(?:input|prompt)\s*tokens?/i,/input\D{0,15}?([\d,.]+\s*k?)\s*tokens?/i]);
+    // "2000 input tokens", "2000 input and 500 output tokens", "input: 2000"
+    let inTok=findNum(chunk,[/([\d,.]+\s*(?:k)?)\s*(?:input|prompt)\s*tokens?/i,
+      /([\d,.]+\s*(?:k)?)\s*(?:input|prompt)\b/i,/input\D{0,15}?([\d,.]+\s*k?)\s*tokens?/i]);
     if(inTok===undefined){inTok=1500;inferred.push("avgInputTokens");}
-    let outTok=findNum(chunk,[/([\d,.]+\s*(?:k)?)\s*(?:output|completion|response)\s*tokens?/i,/output\D{0,15}?([\d,.]+\s*k?)\s*tokens?/i]);
+    let outTok=findNum(chunk,[/([\d,.]+\s*(?:k)?)\s*(?:output|completion|response)\s*tokens?/i,
+      /([\d,.]+\s*(?:k)?)\s*(?:output|completion|response)\b/i,/output\D{0,15}?([\d,.]+\s*k?)\s*tokens?/i]);
     if(outTok===undefined){outTok=400;inferred.push("avgOutputTokens");}
     let taskType:TaskType="chat";
     if(/classif|extract|label|tagging|sentiment/i.test(chunk))taskType="classification";

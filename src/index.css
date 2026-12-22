@@ -25,4 +25,7 @@ button:disabled{opacity:.55;cursor:wait}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 footer{color:var(--muted);font-size:.85rem;margin-top:32px}
-@media(max-width:560px){.hero h1{font-size:2rem}.bar-row{grid-template-columns:96px 1fr 76px}}
+@media(max-width:560px){.hero h1{font-size:2rem}.bar-row{grid-template-columns:84px 1fr 72px}
+.headline{gap:14px}.headline b{font-size:1.35rem}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+th,td{white-space:nowrap}button{padding:10px 12px}}

@@ -11,18 +11,32 @@ const blank = (): WorkloadLine => ({ id: crypto.randomUUID(), modelId: "gpt-5", 
 const money = (n: number) => "$" + n.toLocaleString(undefined, { maximumFractionDigits: 0 });
 const EXAMPLE = "We run 200k support chat requests a month on Claude Sonnet, about 2000 input and 500 output tokens each. 60% share the same system prompt, 30% can wait overnight.";
 
+function loadInitial(): { lines: WorkloadLine[]; inferred: Record<string, string[]>; notice: string } {
+  const code = new URLSearchParams(location.search).get("r");
+  if (code) {
+    const d = decodeReport(code);
+    if (d) return { lines: d, notice: "",
+      inferred: Object.fromEntries(d.filter(l => l.inferred.length).map(l => [l.id, l.inferred])) };
+    // Unreadable/unknown share code: say so instead of silently showing a
+    // previous workload the recipient could mistake for the shared report.
+    return { lines: [blank()], inferred: {},
+      notice: "That share link could not be read, so this is a fresh default workload — not the shared report. Ask the sender to copy the link again." };
+  }
+  try {
+    const s = localStorage.getItem("meterline-lines");
+    if (s) { const d = decodeReport(encodeReport(JSON.parse(s))); if (d) return { lines: d, inferred: {}, notice: "" }; }
+  } catch { /* corrupted storage falls through to the default */ }
+  return { lines: [blank()], inferred: {}, notice: "" };
+}
+
 export default function App() {
-  const [lines, setLines] = useState<WorkloadLine[]>(() => {
-    const code = new URLSearchParams(location.search).get("r");
-    if (code) { const d = decodeReport(code); if (d) return d; }
-    try { const s = localStorage.getItem("meterline-lines"); if (s) return JSON.parse(s); } catch { /* ignore */ }
-    return [blank()];
-  });
-  const [inferred, setInferred] = useState<Record<string, string[]>>({});
+  const [boot] = useState(loadInitial);
+  const [lines, setLines] = useState<WorkloadLine[]>(boot.lines);
+  const [inferred, setInferred] = useState<Record<string, string[]>>(boot.inferred);
   const [intake, setIntake] = useState("");
   const [parseMsg, setParseMsg] = useState("");
   const [parsing, setParsing] = useState(false);
-  const [shareMsg, setShareMsg] = useState("");
+  const [shareMsg, setShareMsg] = useState(boot.notice);
   const [saved, setSaved] = useState<SavedReport[]>(() => loadSaved());
   const [lead, setLead] = useState({ email: "", company: "", role: "", spendBand: "" });
   const [leadMsg, setLeadMsg] = useState("");
@@ -31,6 +45,14 @@ export default function App() {
   const out = useMemo(() => optimise(lines), [lines]);
   const set = (id: string, p: Partial<WorkloadLine>) =>
     setLines(ls => ls.map(l => (l.id === id ? { ...l, ...p } : l)));
+  // Typed values can exceed min/max (e.g. 150%); clamp when the field loses
+  // focus so the form shows the value the engine actually uses.
+  const clampLine = (l: WorkloadLine) => set(l.id, {
+    requestsPerMonth: Math.max(0, l.requestsPerMonth || 0),
+    avgInputTokens: Math.max(0, l.avgInputTokens || 0),
+    avgOutputTokens: Math.max(0, l.avgOutputTokens || 0),
+    repeatedPrefixShare: Math.min(1, Math.max(0, l.repeatedPrefixShare || 0)),
+    batchableShare: Math.min(1, Math.max(0, l.batchableShare || 0)) });
 
   const leverTotals = useMemo(() => {
     const t = { downgrade: 0, caching: 0, batch: 0, routing: 0, committed: 0 };
@@ -75,9 +97,9 @@ export default function App() {
     try {
       const { stored } = await submitLead(payload);
       setLeadMsg(stored === "supabase"
-        ? "Saved. Use the button below to email yourself the report link."
-        : "Saved on this device only (no backend configured yet). Use the button below to email yourself the report link.");
-    } catch { setLeadMsg("Could not save — try the email button below instead."); }
+        ? "Saved. Use “Email it to myself” to send yourself the report link."
+        : "Saved on this device only (no backend configured yet). Use “Email it to myself” to send yourself the report link.");
+    } catch { setLeadMsg("Could not save — try “Email it to myself” instead."); }
   }
 
   const inf = (id: string, field: string) =>
@@ -108,9 +130,9 @@ export default function App() {
       <div className="grid">
         <label>Current model {inf(l.id, "model")}<select value={l.modelId} onChange={e => set(l.id, { modelId: e.target.value })}>
           {MODELS.map(m => <option key={m.id} value={m.id}>{m.provider} — {m.name} ({m.tier})</option>)}</select></label>
-        <label>Requests / month {inf(l.id, "requestsPerMonth")}<input type="number" min="0" value={l.requestsPerMonth} onChange={e => set(l.id, { requestsPerMonth: +e.target.value })} /></label>
-        <label>Avg input tokens {inf(l.id, "avgInputTokens")}<input type="number" min="0" value={l.avgInputTokens} onChange={e => set(l.id, { avgInputTokens: +e.target.value })} /></label>
-        <label>Avg output tokens {inf(l.id, "avgOutputTokens")}<input type="number" min="0" value={l.avgOutputTokens} onChange={e => set(l.id, { avgOutputTokens: +e.target.value })} /></label>
+        <label>Requests / month {inf(l.id, "requestsPerMonth")}<input type="number" min="0" value={l.requestsPerMonth} onChange={e => set(l.id, { requestsPerMonth: +e.target.value })} onBlur={() => clampLine(l)} /></label>
+        <label>Avg input tokens {inf(l.id, "avgInputTokens")}<input type="number" min="0" value={l.avgInputTokens} onChange={e => set(l.id, { avgInputTokens: +e.target.value })} onBlur={() => clampLine(l)} /></label>
+        <label>Avg output tokens {inf(l.id, "avgOutputTokens")}<input type="number" min="0" value={l.avgOutputTokens} onChange={e => set(l.id, { avgOutputTokens: +e.target.value })} onBlur={() => clampLine(l)} /></label>
         <label>Task type {inf(l.id, "taskType")}<select value={l.taskType} onChange={e => set(l.id, { taskType: e.target.value as WorkloadLine["taskType"] })}>
           <option value="chat">Chat</option><option value="classification">Classification / extraction</option>
           <option value="summarisation">Summarisation</option><option value="code">Code generation</option>
@@ -118,8 +140,8 @@ export default function App() {
         <label>Quality {inf(l.id, "quality")}<select value={l.quality} onChange={e => set(l.id, { quality: e.target.value as WorkloadLine["quality"] })}>
           <option value="frontier">Must stay frontier</option><option value="good-enough">Good enough is fine</option>
           <option value="cheapest">Cheapest that works</option></select></label>
-        <label>Repeated prefix % {inf(l.id, "repeatedPrefixShare")}<input type="number" min="0" max="100" value={Math.round(l.repeatedPrefixShare * 100)} onChange={e => set(l.id, { repeatedPrefixShare: +e.target.value / 100 })} /></label>
-        <label>Can wait 24h (batch) % {inf(l.id, "batchableShare")}<input type="number" min="0" max="100" value={Math.round(l.batchableShare * 100)} onChange={e => set(l.id, { batchableShare: +e.target.value / 100 })} /></label>
+        <label>Repeated prefix % {inf(l.id, "repeatedPrefixShare")}<input type="number" min="0" max="100" value={Math.round(l.repeatedPrefixShare * 100)} onChange={e => set(l.id, { repeatedPrefixShare: +e.target.value / 100 })} onBlur={() => clampLine(l)} /></label>
+        <label>Can wait 24h (batch) % {inf(l.id, "batchableShare")}<input type="number" min="0" max="100" value={Math.round(l.batchableShare * 100)} onChange={e => set(l.id, { batchableShare: +e.target.value / 100 })} onBlur={() => clampLine(l)} /></label>
       </div>
       {lines.length > 1 && <div className="row"><button className="secondary" onClick={() => setLines(lines.filter(x => x.id !== l.id))}>Remove line</button></div>}
     </section>)}
@@ -157,14 +179,14 @@ export default function App() {
       {shareMsg && <p className="note" role="status">{shareMsg}</p>}
       {saved.length > 0 && <><h3>Saved reports</h3><ul>{saved.map(s =>
         <li key={s.id}>{s.name} — {new Date(s.savedAt).toLocaleString()}{" "}
-          <button className="secondary" onClick={() => { const d = decodeReport(s.code); if (d) setLines(d); }}>Load</button>{" "}
+          <button className="secondary" onClick={() => { const d = decodeReport(s.code); if (d) { setLines(d); setInferred(Object.fromEntries(d.filter(l => l.inferred.length).map(l => [l.id, l.inferred]))); } else setShareMsg("That saved report could not be read."); }}>Load</button>{" "}
           <button className="secondary" onClick={() => setSaved(deleteSaved(s.id))}>Delete</button></li>)}</ul></>}
     </section>
 
     <section className="card" aria-label="Email my report">
       <h2>Email me this report</h2>
       <div className="grid">
-        <label>Email<input type="email" value={lead.email} onChange={e => setLead({ ...lead, email: e.target.value })} /></label>
+        <label>Email<input type="email" autoComplete="email" value={lead.email} onChange={e => { setLead({ ...lead, email: e.target.value }); setLeadMsg(""); }} /></label>
         <label>Company (optional)<input value={lead.company} onChange={e => setLead({ ...lead, company: e.target.value })} /></label>
         <label>Role (optional)<input value={lead.role} onChange={e => setLead({ ...lead, role: e.target.value })} /></label>
         <label>Monthly LLM spend (optional)<select value={lead.spendBand} onChange={e => setLead({ ...lead, spendBand: e.target.value })}>
