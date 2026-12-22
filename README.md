@@ -19,7 +19,7 @@ link before submitting. (Not faked here; they must show the real deployed app.)
 ```bash
 npm install
 npm run dev      # local dev
-npm test         # 14 tests: cost engine, parser, validation, share/lead
+npm test         # 16 tests: cost engine, parser, validation, share/lead
 npm run build    # typecheck + production build
 ```
 

@@ -46,11 +46,25 @@
 - Tomorrow: Screenshots + demo video, customer conversations, Lighthouse.
 
 ## Day 5 — 2026-12-22
-- Hours worked: TODO
-- Shipped today: TODO
-- Learned: TODO
-- Stuck on: TODO
-- Tomorrow: TODO
+- Hours worked: TODO — fill in real hours
+- Shipped today: Quality pass on the live app (intake, share link, email
+  capture states; mobile viewport could not be emulated in the test browser,
+  so narrow-layout fixes are code-level only). Bugs found live and fixed:
+  (1) heuristic parser ignored "2000 input" in its own example sentence
+  ("2000 input and 500 output tokens") and silently used the 1,500 default,
+  skewing the headline; (2) a crafted share link with negative requests
+  showed negative spend/savings — share codes now get the same validation as
+  LLM output (known model/enums or the link is rejected with a visible
+  message instead of silently showing a previous workload, numbers clamped);
+  (3) "inferred — check" markers now survive share links; (4) form values
+  clamp on blur (150% no longer sits in the field), stale email error clears
+  on typing, email copy fixed, results table scrolls on narrow screens.
+  Tests 14 -> 16, build passes.
+- Learned: A share link is untrusted input, not just state — validate it like
+  any other external data. And test the example sentence you ship.
+- Stuck on: 3 real customer conversations still to do (only I can do these);
+  screenshots + demo video still TODO.
+- Tomorrow: Screenshots + demo video, customer conversations, final checks.
 
 ## Day 6 — 2026-12-23
 - Hours worked: TODO

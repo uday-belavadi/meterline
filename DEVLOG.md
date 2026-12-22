@@ -13,5 +13,13 @@
   GPT-OSS 20B). PRICING_SOURCES.md rewritten with checked date and caveats
   (Haiku long-prompt tier, DeepSeek peak = 2x off-peak, OpenAI background
   discount 40% not 50%). Tests 14/14, build passes.
+- 2026-12-22: Live quality pass. Intake/share/email states tested on the
+  deployed app; fixed parser missing "2000 input and 500 output tokens"
+  (used the 1,500 default), share-link validation (crafted negative-request
+  link showed negative spend; unknown-model links now show a clear
+  unreadable-link message instead of a previous workload), inferred markers
+  surviving share links, form clamping on blur, email error/copy, narrow-
+  screen table scrolling (mobile viewport itself not emulatable in the test
+  browser). Tests 16/16, build passes.
 - Next: 3 customer conversations, screenshots/video, Lighthouse pass,
   submit. (Entries added daily — not backfilled.)
