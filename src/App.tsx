@@ -202,6 +202,6 @@ export default function App() {
       <p className="note">We only ask for email after showing results. Shared links never contain your email or company.</p>
     </section>
 
-    <footer>Meterline — estimates from published list prices (see PRICING_SOURCES.md in the repo). Verify prices before switching production traffic.</footer>
+    <footer>Meterline — estimates from published list prices verified 2026-12-21 (see <a href="https://github.com/uday-belavadi/meterline/blob/main/PRICING_SOURCES.md">PRICING_SOURCES.md</a>). Verify prices before switching production traffic.</footer>
   </main>;
 }
