@@ -28,7 +28,7 @@ server AND client (`validateParsed`) → editable form with inferred flags →
 encode only workload numbers.
 
 ## LLM cost/latency bounds
-One call per parse, small model (Gemini Flash / GPT-5 nano), ≤800 output
+One call per parse, small model (Gemini 2.0 Flash / GPT-6 Luna, per api/parse.ts), ≤800 output
 tokens, temperature 0. Per-IP rate limit 10/min, daily cap
 `LLM_DAILY_CAP=200` requests — worst case well under $5/day. Cap hit or any
 failure → 429/502 → client heuristic fallback with a clear message. Typical

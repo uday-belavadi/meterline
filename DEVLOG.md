@@ -21,5 +21,11 @@
   surviving share links, form clamping on blur, email error/copy, narrow-
   screen table scrolling (mobile viewport itself not emulatable in the test
   browser). Tests 16/16, build passes.
-- Next: 3 customer conversations, screenshots/video, Lighthouse pass,
-  submit. (Entries added daily — not backfilled.)
+- 2026-12-23: Final-polish doc audit. Fixed stale intake-model name in
+  ARCHITECTURE.md (retired GPT-5 nano -> Gemini 2.0 Flash / GPT-6 Luna as
+  in api/parse.ts), footer now shows the 2026-12-21 price-verification date
+  and links PRICING_SOURCES.md, TESTS.md re-dated. Live site re-checked;
+  tests 16/16, build passes. Still open, honestly: 3 customer conversations,
+  screenshots + demo video.
+- Next: customer conversations, screenshots/video, submit by 24 Dec
+  11:59pm IST. (Entries added daily — not backfilled.)

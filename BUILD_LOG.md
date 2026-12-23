@@ -67,10 +67,20 @@
 - Tomorrow: Screenshots + demo video, customer conversations, final checks.
 
 ## Day 6 — 2026-12-23
-- Hours worked: TODO
-- Shipped today: TODO
-- Learned: TODO
-- Stuck on: TODO
-- Tomorrow: Final polish + submit before 24 Dec 11:59pm IST.
+- Hours worked: TODO — fill in real hours
+- Shipped today: Final-polish audit of every required doc against the repo.
+  Fixed stale claims found: ARCHITECTURE.md still named the retired GPT-5
+  nano as the intake model (code uses Gemini 2.0 Flash / GPT-6 Luna); the
+  app footer now states prices were verified 2026-12-21 and links
+  PRICING_SOURCES.md instead of naming a file visitors cannot open; TESTS.md
+  re-dated after a fresh run. Live site re-checked (default workload:
+  $350/mo current, $8/mo optimised). Tests 16/16, build passes.
+- Learned: Docs rot at the same speed as prices — the audit found two stale
+  claims in files written three days earlier.
+- Stuck on: 3 real customer conversations still to do (only I can do these);
+  README screenshots + demo video still TODO (must show the real deployed
+  app; not faked).
+- Tomorrow: Customer conversations into CUSTOMER_CONVERSATIONS.md,
+  screenshots/video, final commit, submit before 24 Dec 11:59pm IST.
 
 <!-- Deadline: 2026-12-24 11:59pm IST. Add a final entry on submission day. -->

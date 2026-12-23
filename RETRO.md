@@ -1,6 +1,5 @@
 # Retro
-<!-- Drafted 2026-12-20 from Day 1-3 reality; revise with real experience
-     before submitting. Do not submit claims that did not happen. -->
+<!-- Drafted 2026-12-20; updated 2026-12-23 with the 22 Dec live-QA bug. -->
 
 ## Hardest bug
 The recommendation ranking bug: sorting candidate models by list price made
@@ -32,7 +31,9 @@ field forcing the model to name its guesses, (4) JSON mode + temperature 0,
 (5) schema validation with heuristic fallback. Breaking input to keep
 testing: "we spend a lot on AI for support" — correct behaviour is defaults
 flagged inferred plus the editable form, never a confident fake breakdown.
-TODO: add a real failure transcript once the API key is live.
+Still no real LLM failure transcript: whether a provider key is configured
+on the deployment was not confirmed, so the heuristic path is the one
+exercised live. Not inventing a transcript.
 
 ## AI coding tools
 Used Muse (AI assistant) heavily for scaffolding, the cost engine, parser,

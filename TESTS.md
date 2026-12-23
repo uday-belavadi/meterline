@@ -1,4 +1,4 @@
-# Tests — `npm test` (Vitest), 16 tests, all passing 2026-12-22
+# Tests — `npm test` (Vitest), 16 tests, all passing 2026-12-23 (also 2026-12-22)
 
 ## Cost engine (`src/costEngine.test.ts`, 7)
 1. Current cost computed from list prices (hand-checked arithmetic).
