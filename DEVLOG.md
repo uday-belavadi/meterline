@@ -27,5 +27,9 @@
   and links PRICING_SOURCES.md, TESTS.md re-dated. Live site re-checked;
   tests 16/16, build passes. Still open, honestly: 3 customer conversations,
   screenshots + demo video.
-- Next: customer conversations, screenshots/video, submit by 24 Dec
-  11:59pm IST. (Entries added daily — not backfilled.)
+- 2026-12-24: Submission day. Final verification: commits on 20–24 Dec
+  (5 distinct days), tests 16/16 and build passing re-run today, repo
+  public, required docs all present at root. Still honestly missing:
+  3 real customer conversations (CUSTOMER_CONVERSATIONS.md is a template),
+  README screenshots and demo video. Not invented to fill the gap.
+  (Entries added daily — not backfilled.)

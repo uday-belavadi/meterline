@@ -1,5 +1,5 @@
 # Retro
-<!-- Drafted 2026-12-20; updated 2026-12-23 with the 22 Dec live-QA bug. -->
+<!-- Drafted 2026-12-20; updated 2026-12-23 and finalised 2026-12-24. -->
 
 ## Hardest bug
 The recommendation ranking bug: sorting candidate models by list price made
@@ -52,3 +52,12 @@ decisions, verification and submission are mine.
 - Problem-solving: 7 — effective-cost ranking and fallback design.
 - Product thinking: 6 — honest states and lead capture are in; customer
   evidence is still missing, which caps this score.
+
+## Final note — 2026-12-24
+Submitted (or ready to submit) with the customer-evidence gap stated
+plainly: no real conversations were completed in time, so
+CUSTOMER_CONVERSATIONS.md remains an honest template and screenshots /
+demo video are still TODO in the README. The engineering claims in this
+repo (prices checked 2026-12-21, 16/16 tests, build passing, commits on
+20–24 Dec) are verifiable in the repo and live deployment; the missing
+items are missing, not dressed up.
